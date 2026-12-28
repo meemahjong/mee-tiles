@@ -35,5 +35,11 @@ export const tiles: Readonly<Record<TileCode, string>>;
  */
 export const numberedTiles: Readonly<Partial<Record<TileCode, string>>>;
 
+/**
+ * 简易牌面: a large 1–9 over one piece of the suit (a dot, a stick, 萬); the winds
+ * are E S W N. Without 中 發 白, which keep their faces: use `tiles` for those.
+ */
+export const simpleTiles: Readonly<Partial<Record<TileCode, string>>>;
+
 /** Tile backs: complete tiles with their own plate. */
 export const backs: Readonly<{ plain: string; question: string }>;

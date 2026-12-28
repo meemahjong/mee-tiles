@@ -269,6 +269,43 @@ def build_backs(outdir='svg_tiles'):
     write(f'{outdir}/back_question.svg',
           wrap('问号牌背 / back with question mark', [BACK_FRAME]+QUESTION, False))
 
+# ------------------------------------------------------------- 简易牌面 simple
+SIMPLE_CODES = ([f'{n}{s}' for s in 'mps' for n in range(1, 10)]
+                + [f'{n}z' for n in range(1, 5)])       # 中發白 keep their faces
+
+def latin(ch, col, cap_h, cy, max_w=0.80*W):
+    """One digit or capital, its ink centred on (W/2, cy) and cap_h tall."""
+    ft = _ft(mj34.INDEX_FONT); k = 1000.0/ft['head'].unitsPerEm
+    gn = cmap(ft)[ord(ch)]; gs = ft.getGlyphSet()
+    p = SVGPathPen(gs); gs[gn].draw(TransformPen(p, Transform(k, 0, 0, -k, 0, 0)))
+    b = BoundsPen(gs); gs[gn].draw(b)
+    x0, y0, x1, y1 = [v*k for v in b.bounds]
+    sy = cap_h/(ft['OS/2'].sCapHeight*k) if getattr(ft['OS/2'], 'sCapHeight', 0) else cap_h/729
+    sx = min(sy, max_w/(x1-x0))
+    # The baseline, not the ink, is shared: round digits overshoot a little.
+    base = cy + cap_h/2
+    return [f'<path transform="translate({f(W/2-(x0+x1)/2*sx)} {f(base)}) '
+            f'scale({f(sx)} {f(sy)})" d="{p.getCommands()}" fill="{col}"/>']
+
+def simple_sym(code, spec, wt):
+    """A large number over one piece of its suit: a dot, a stick or 萬. The
+    winds are E S W N. The suit is a picture, not a letter: S is South."""
+    n, s = int(code[0]), code[1]
+    if s == 'z': return latin('ESWN'[n-1], BLUE, 0.49*H, 0.5*H)
+    col = {'p': BLUE, 's': GREEN, 'm': RED}[s]
+    g = latin(str(n), col, 0.445*H, 0.340*H)
+    if s == 'p': return g + pip(W/2, 0.775*H, 72, col)
+    if s == 's':
+        D = 48
+        return g + bamboo_path([(W/2, 0.775*H-55), (W/2, 0.775*H+55)], D, col)
+    return g + [fit('萬', spec, wt, col, 0.420, 0.775, 1.10, 'center', 0.330)]
+
+def build_simple(outdir='svg_tiles_simple', profile='wenkai'):
+    spec, wt, _ = mj34.FONT_PROFILES[profile]
+    os.makedirs(outdir, exist_ok=True)
+    for c in SIMPLE_CODES:
+        write(f'{outdir}/{c}.svg', wrap(f'{c} 简易 / simple', simple_sym(c, spec, wt)))
+
 def build(outdir='svg_tiles', profile='wenkai', index=None):
     spec, wt, em = mj34.FONT_PROFILES[profile]
     mj34.INDEX_SCHEME = index
@@ -306,5 +343,6 @@ if __name__ == '__main__':
         n, t = build(out, index=idx)
         print('%-24s %2d files, %.0f KB' % (out, n, t/1024))
     build_backs('svg_tiles')
+    build_simple()
     import build_index
     build_index.main()

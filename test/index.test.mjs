@@ -48,11 +48,21 @@ test('numberedTiles: 万 and the winds only, from the learner set', () => {
   }
 });
 
+test('simpleTiles: all but 中發白', () => {
+  const codes = Object.keys(pkg.simpleTiles);
+  assert.deepEqual(codes, pkg.TILE_CODES.filter((c) => !['5z', '6z', '7z'].includes(c)));
+  for (const code of codes) {
+    assert.equal(pkg.simpleTiles[code], inline(read(`svg_tiles_simple/${code}.svg`)), code);
+  }
+  assert.equal(new Set(Object.values(pkg.simpleTiles)).size, 31);
+});
+
 test('every SVG is standalone, 400×507, and safe to inline', () => {
   const all = [
     ...Object.values(pkg.symbols),
     ...Object.values(pkg.tiles),
     ...Object.values(pkg.numberedTiles),
+    ...Object.values(pkg.simpleTiles),
     ...Object.values(pkg.backs),
   ];
   for (const s of all) {

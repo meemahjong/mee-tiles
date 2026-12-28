@@ -1,7 +1,8 @@
 """index.js for the npm package: every SVG in svg_tiles/ inlined as a string,
 keyed by MPSZ code, so an app bundles the faces and never fetches them at run
 time (offline must work). numberedTiles adds the faces from
-svg_tiles_index_learner/ that differ from the plain ones (万 and the winds). Run by svg_tiles.py after it writes the SVGs; run it
+svg_tiles_index_learner/ that differ from the plain ones (万 and the winds),
+simpleTiles those from svg_tiles_simple/. Run by svg_tiles.py after it writes the SVGs; run it
 alone after hand-editing an SVG.
 
 The strings are the files themselves with the whitespace between tags removed
@@ -14,6 +15,7 @@ import mj34
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SVG  = os.path.join(ROOT, 'svg_tiles')
 LEARNER = os.path.join(ROOT, 'svg_tiles_index_learner')
+SIMPLE = os.path.join(ROOT, 'svg_tiles_simple')
 CODES = ([f'{n}{s}' for s in 'mps' for n in range(1, 10)]
          + [f'{n}z' for n in range(1, 8)])            # 5z 6z 7z = 白 发 中
 BACKS = {'plain': 'back', 'question': 'back_question'}
@@ -52,6 +54,7 @@ def main():
         f'export const symbols = {table({c: f"{c}_symbol" for c in CODES})};\n\n'
         f'export const tiles = {table({c: c for c in CODES})};\n\n'
         f'export const numberedTiles = {table({c: c for c in numbered()}, LEARNER)};\n\n'
+        f'export const simpleTiles = {table({c: c for c in CODES if c not in ("5z", "6z", "7z")}, SIMPLE)};\n\n'
         f'export const backs = {table(BACKS)};\n'
     )
     with open(os.path.join(ROOT, 'index.js'), 'w', encoding='utf-8', newline='\n') as fh:

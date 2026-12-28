@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 507" width="400" height="507">
+  <title>7p 简易 / simple</title>
+  <rect x="3.2" y="3.2" width="393.6" height="500.6" rx="34" fill="#FDFDFB" stroke="#CDCDC6" stroke-width="6.4"/>
+  <path transform="translate(94.294 285.188) scale(0.309 0.309)" d="M66.89453125 -729.00390625H616.2109375V-623.046875L332.03125 0.0H148.92578125L417.96875 -590.8203125H66.89453125Z" fill="#252C8C"/>
+  <circle cx="200" cy="392.925" r="72" fill="#252C8C"/>
+  <circle cx="200" cy="392.925" r="50.4" fill="#FDFDFB"/>
+  <circle cx="200" cy="392.925" r="38.88" fill="#252C8C"/>
+  <circle cx="200" cy="392.925" r="21.6" fill="#FDFDFB"/>
+  <circle cx="200" cy="392.925" r="10.08" fill="#252C8C"/>
+</svg>
